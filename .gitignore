@@ -22,3 +22,4 @@ tmp/
 ~$*
 *.log
 output/*.zip
+output/SHA256SUMS.txt
