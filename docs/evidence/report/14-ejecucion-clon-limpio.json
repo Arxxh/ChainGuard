@@ -1,0 +1,22 @@
+{
+  "checkedAtUtc": "2026-12-01T04:20:42.643914+00:00",
+  "sourceCommitTested": "5b74342",
+  "installation": "fresh local Git clone with independently generated keys and secrets",
+  "composeProject": "chainguard-entrega-check",
+  "allFiveServicesStartedHealthy": true,
+  "frontendHttpStatus": 200,
+  "readinessStatus": "UP",
+  "demoCreatedIndex": 1,
+  "demoSignatureValid": true,
+  "demoChainValid": true,
+  "demoTamperedCopyInvalid": true,
+  "demoFirstInvalidIndex": 1,
+  "persistedBlocksAfterDemo": 2,
+  "restartOfBackendAndPostgresVerified": true,
+  "allStoredFieldsPreservedAfterRestart": true,
+  "chainValidAfterRestart": true,
+  "mainLabBlocks": 301,
+  "mainLabUnchanged": true,
+  "freshTokenNotEmbeddedInHtml": true,
+  "browserClickAutomationVerified": false
+}

@@ -10,7 +10,27 @@ Centro Universitario de Tonalá · Universidad de Guadalajara
 
 La solución representa una cadena centralizada de registros. No implementa consenso distribuido, minería ni comunicación P2P.
 
+[Ejecutar](#ejecutar-con-docker) · [Entregables](#entregables) · [MVC](#backend-mvc) · [Feature-first](#frontend-feature-first) · [Jaeger](#jaeger) · [Memoria JVM](#prometheus-y-memoria-jvm)
+
 ![Cadena de bloques y verificación desde el inspector](docs/evidence/report/04-validacion-cadena-7-bloques-2026-11-30.png)
+
+*Captura real del inspector: cadena persistida, siete bloques y verificación satisfactoria. Las pruebas posteriores ampliaron la cadena a 101 y 301 bloques.*
+
+## Stack tecnológico
+
+**Backend y persistencia**
+
+![Java 21](docs/assets/stack/java.svg) ![Spring Boot 3.5.16](docs/assets/stack/spring-boot.svg) ![Bouncy Castle 1.86](docs/assets/stack/bouncy-castle.svg) ![PostgreSQL 16](docs/assets/stack/postgresql.svg)
+
+**Frontend**
+
+![Next.js 16.4.6](docs/assets/stack/nextjs.svg) ![React 19.3.1](docs/assets/stack/react.svg) ![TypeScript 5.9](docs/assets/stack/typescript.svg) ![Tailwind CSS 4.3](docs/assets/stack/tailwind.svg) ![shadcn/ui](docs/assets/stack/shadcn.svg)
+
+**Ejecución y observabilidad**
+
+![Docker Compose](docs/assets/stack/docker.svg) ![OpenTelemetry](docs/assets/stack/opentelemetry.svg) ![Jaeger 2.23](docs/assets/stack/jaeger.svg) ![Prometheus 3.16](docs/assets/stack/prometheus.svg)
+
+Los distintivos se guardan dentro del repositorio. Las versiones exactas de las dependencias están en `backend/pom.xml`, `frontend/package-lock.json` y los Dockerfiles.
 
 ## Entregables
 
@@ -22,6 +42,14 @@ La solución representa una cadena centralizada de registros. No implementa cons
 - [Evidencias de ejecución y capturas originales](docs/evidence/report).
 
 El paquete descargable de la entrega se publica en [Releases](https://github.com/Arxxh/ChainGuard/releases). Cada instalación inicia con sus propias claves y datos; los volúmenes y secretos del autor no se distribuyen.
+
+| Sección 5 de la consigna | Archivo o recurso para entregar |
+| --- | --- |
+| 1. Código fuente completo e instrucciones | Este repositorio, los Dockerfiles y la ejecución documentada debajo. |
+| 2. Informe técnico PDF de 4–6 páginas | [PDF de seis páginas](output/report/ChainGuard_articulo_IH063_Diego_Silva.pdf), con introducción, estructura, capturas, limitaciones y mejoras. |
+| 3. Demostración breve opcional | [Guion de demostración](docs/demostracion.md) y `python3 scripts/demo.py`. |
+
+El Word editable, las firmas, las trazas y las métricas son material adicional. El PDF contiene las capturas solicitadas de creación, listado, verificación y detección de alteración.
 
 ## Ejecutar con Docker
 
@@ -37,6 +65,8 @@ curl -fsS http://localhost:18080/actuator/health/readiness
 ```
 
 La salud debe devolver `{"status":"UP"}`. El arranque crea el esquema y el bloque génesis #0 automáticamente.
+
+Estas instrucciones se comprobaron desde un clon local limpio, con claves nuevas y un stack separado: arranque de los cinco servicios, creación de un registro, firma válida, alteración detectada y persistencia de los dos bloques tras reiniciar backend/PostgreSQL. El frontend respondió HTTP 200. [Evidencia de reproducción](docs/evidence/report/14-ejecucion-clon-limpio.json).
 
 | Servicio | Dirección local |
 | --- | --- |
@@ -98,6 +128,19 @@ También puedes usar Swagger: **Authorize** con el token, crea un bloque y ejecu
 
 En una instalación nueva, el índice 1 existe después de crear el primer registro. La simulación debe devolver `originalVerification.valid=true`, `simulatedVerification.valid=false` y `firstInvalidIndex=1`. El servidor modifica una copia temporal y conserva la cadena guardada. HTTP 200 indica que la simulación terminó; el resultado criptográfico aparece dentro del JSON.
 
+<details>
+<summary>Capturas reales de creación y detección de alteración</summary>
+
+![Registro creado y sus campos criptográficos en el inspector](docs/evidence/report/02-creacion-bloque-6-2026-11-30.png)
+
+*Creación del bloque 6 en la sesión manual: datos, fecha, hashes, firma e identidad pública.*
+
+![La simulación detecta una alteración desde el bloque 4](docs/evidence/report/06-deteccion-alteracion-bloque-4-2026-11-30.png)
+
+*La copia alterada devuelve `valid=false` y `firstInvalidIndex=4`. Los registros originales permanecen guardados.*
+
+</details>
+
 ## Qué cumple de la tarea
 
 | Requisito | Implementación y evidencia |
@@ -148,6 +191,50 @@ flowchart LR
 
 El backend separa `controller`, `model`, `service` y `repository`. El frontend se organiza por funcionalidades en `features/` y componentes reutilizables en `shared/`.
 
+### Backend MVC
+
+Spring MVC expone una API REST. Los controladores devuelven JSON y el frontend Next.js es la interfaz de usuario. La lógica del negocio y las transacciones viven en servicios; los repositorios realizan las consultas SQL.
+
+```mermaid
+flowchart TD
+    Vista["Vista: inspector Next.js"] --> Controller["Controller: solicitudes HTTP y JSON"]
+    Controller --> Service["Service: reglas, validación y transacciones"]
+    Service --> Crypto["Criptografía: codificación, hash y firma"]
+    Service --> Repository["Repository: JDBC y consultas SQL"]
+    Repository --> PostgreSQL[(PostgreSQL)]
+    Model["Model: Block, ValidationReport y TraceEvent"] -. "datos inmutables" .-> Service
+    Model -. "datos de entrada y salida" .-> Controller
+```
+
+Ejemplo: `BlockController` recibe los datos; `BlockchainService.create` bloquea la cadena, comprueba los registros anteriores y coordina hash/firma; `BlockRepository` inserta el bloque. El commit confirma el bloque y sus trazas juntos.
+
+| Directorio del backend | Responsabilidad |
+| --- | --- |
+| `controller/` | Endpoints de creación, lectura, verificación, simulación e inspección. |
+| `model/` | Registros inmutables y resultados de verificación. |
+| `service/` | Reglas de encadenamiento, SHA-256, Ed25519 y simulación. |
+| `repository/` | Persistencia JDBC de bloques, operaciones y trazas. |
+| `config/`, `security/`, `exception/` | Configuración, autorización y errores HTTP. |
+
+### Frontend feature-first
+
+La organización es **feature-first**: cada funcionalidad reúne su API, tipos, hooks y componentes. `app/` conecta las rutas; `shared/` contiene piezas reutilizadas. Los hooks coordinan el estado y las solicitudes HTTP; los componentes reciben datos y callbacks.
+
+```text
+frontend/
+├── app/                          Rutas Next.js y proxy hacia el backend
+├── features/
+│   ├── blockchain/               Lectura, paginación y grafo de la cadena
+│   ├── backend-debugger/         Captura, etapas, visor Java y SQL
+│   ├── stress-test/              Creación por lotes y verificación final
+│   └── lab-reset/                Confirmación y reinicio al génesis
+└── shared/
+    ├── api/                      Cliente HTTP común
+    └── ui/                       Componentes shadcn/ui, paneles y visor
+```
+
+`BackendDebugger` compone las funcionalidades sin concentrar en la página los detalles de red. `Panel`, `Button`, `Tabs`, `CodeViewer` y las alertas se reutilizan en distintas vistas.
+
 ## Estrés, reinicio y observabilidad
 
 **Estrés:** de 1 a 100 registros por lote, 20 por defecto, con hasta cuatro solicitudes simultáneas. Al finalizar verifica hashes y firmas de toda la cadena. Para llegar a 300 registros desde el génesis, ejecuta tres lotes de 100. Detener deja de programar escrituras, espera las activas y conserva las confirmadas; no reintenta solicitudes fallidas automáticamente.
@@ -163,6 +250,33 @@ sum(jvm_memory_used_bytes{service_name="chainguard-backend",process_pid="1"}) / 
 ```
 
 La curva no identifica por sí sola la causa de un pico. Los tiempos HTTP del modo por etapas incluyen las pausas manuales y no son tiempos aislados de criptografía. Consulta [la guía de telemetría](docs/telemetry.md) y [los límites del inspector](docs/backend-inspector.md).
+
+### Jaeger
+
+Jaeger permite reconstruir qué ocurrió dentro de una solicitud: entrada HTTP, acceso JDBC a PostgreSQL y comprobaciones criptográficas. El botón del inspector abre la traza usando el `X-Trace-Id` real devuelto por el backend.
+
+![Traza real de la simulación de alteración en Jaeger](docs/evidence/report/07-jaeger-alteracion-vista-general-2026-11-30.png)
+
+*Simulación real: 173 spans y 53 ms en esa ejecución. Son observaciones de una solicitud, no un benchmark.*
+
+Busca `crypto.verify_hash` o `crypto.verify_signature` y revisa los atributos `chainguard.block.index`, `crypto.algorithm` y `crypto.success`. Este detalle muestra la detección del bloque 4 modificado:
+
+![SHA-256 detecta el hash inválido del bloque 4](docs/evidence/report/08-jaeger-hash-invalido-bloque-4-2026-11-30.png)
+
+El JSON de la simulación y la traza coinciden: el bloque 4 tiene una discrepancia local de hash; los bloques posteriores pueden conservar datos y firmas válidos, pero depender de un antecesor alterado. El fallo esperado de una comprobación durante una simulación es evidencia de detección.
+
+### Prometheus y memoria JVM
+
+Prometheus conserva series temporales de métricas. Esta captura real utiliza la consulta anterior y muestra la memoria usada por los distintos espacios de la JVM del backend durante una hora:
+
+![Uso de memoria JVM observado con Prometheus](docs/evidence/report/13-prometheus-memoria-jvm-2026-11-30.png)
+
+- Eje horizontal: tiempo; la captura muestra UTC. Las 03:21 UTC del 1 de diciembre corresponden a las 21:21 locales del 30 de noviembre.
+- Eje vertical: **MiB**, porque la consulta divide bytes entre 1024 dos veces. Un MiB equivale a 1 048 576 bytes.
+- El punto señalado durante las pruebas es aproximadamente 357 MiB. La ventana completa también contiene otras ejecuciones y picos anteriores.
+- La serie agrega memoria JVM heap y non-heap; no representa toda la memoria residente del contenedor ni identifica por sí sola qué operación provocó una subida o caída.
+
+Para atribuir una variación a una operación se necesitan mediciones controladas y correlación con solicitudes, trazas y eventos del recolector de memoria. En este proyecto la gráfica se presenta como observabilidad del laboratorio.
 
 ## Pruebas y resultados
 

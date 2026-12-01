@@ -1,0 +1,54 @@
+[
+  {
+    "file": "java.svg",
+    "source": "https://img.shields.io/static/v1?label=Java&message=21&color=007396&style=for-the-badge&logo=openjdk&logoColor=white"
+  },
+  {
+    "file": "spring-boot.svg",
+    "source": "https://img.shields.io/static/v1?label=Spring+Boot&message=3.5.16&color=6DB33F&style=for-the-badge&logo=springboot&logoColor=white"
+  },
+  {
+    "file": "bouncy-castle.svg",
+    "source": "https://img.shields.io/static/v1?label=Bouncy+Castle&message=1.86&color=4469A1&style=for-the-badge"
+  },
+  {
+    "file": "postgresql.svg",
+    "source": "https://img.shields.io/static/v1?label=PostgreSQL&message=16&color=4169E1&style=for-the-badge&logo=postgresql&logoColor=white"
+  },
+  {
+    "file": "nextjs.svg",
+    "source": "https://img.shields.io/static/v1?label=Next.js&message=16.4.6&color=111111&style=for-the-badge&logo=nextdotjs&logoColor=white"
+  },
+  {
+    "file": "react.svg",
+    "source": "https://img.shields.io/static/v1?label=React&message=19.3.1&color=149ECA&style=for-the-badge&logo=react&logoColor=white"
+  },
+  {
+    "file": "typescript.svg",
+    "source": "https://img.shields.io/static/v1?label=TypeScript&message=5.9&color=3178C6&style=for-the-badge&logo=typescript&logoColor=white"
+  },
+  {
+    "file": "tailwind.svg",
+    "source": "https://img.shields.io/static/v1?label=Tailwind+CSS&message=4.3&color=06B6D4&style=for-the-badge&logo=tailwindcss&logoColor=white"
+  },
+  {
+    "file": "shadcn.svg",
+    "source": "https://img.shields.io/static/v1?label=shadcn%2Fui&message=Components&color=111111&style=for-the-badge&logo=shadcnui&logoColor=white"
+  },
+  {
+    "file": "docker.svg",
+    "source": "https://img.shields.io/static/v1?label=Docker&message=Compose&color=2496ED&style=for-the-badge&logo=docker&logoColor=white"
+  },
+  {
+    "file": "opentelemetry.svg",
+    "source": "https://img.shields.io/static/v1?label=OpenTelemetry&message=Tracing&color=4F62AD&style=for-the-badge&logo=opentelemetry&logoColor=white"
+  },
+  {
+    "file": "jaeger.svg",
+    "source": "https://img.shields.io/static/v1?label=Jaeger&message=2.23&color=66CFE3&style=for-the-badge&logo=jaeger&logoColor=white"
+  },
+  {
+    "file": "prometheus.svg",
+    "source": "https://img.shields.io/static/v1?label=Prometheus&message=3.16&color=E6522C&style=for-the-badge&logo=prometheus&logoColor=white"
+  }
+]

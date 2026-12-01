@@ -1,5 +1,13 @@
 # Evidencia del MVP
 
+## Preparación de GitHub y reproducción de la ejecución — 30 de noviembre de 2026
+
+- Repositorio preparado con README orientado a la sección 5 de la consigna, matriz de requisitos, guía de demostración y referencia técnica. Incluye distintivos SVG locales del stack, diagramas de MVC y organización feature-first, además de capturas reales del inspector, Jaeger y Prometheus.
+- Se comprobó el arranque desde un clon local limpio del commit `5b74342`, con secretos nuevos y el proyecto Compose separado `chainguard-entrega-check`. Los cinco servicios quedaron saludables; frontend HTTP 200 y readiness UP.
+- `scripts/demo.py` creó el bloque #1, comprobó firma y cadena, detectó una alteración simulada en #1 y confirmó que el bloque persistido quedó intacto. Tras detener y arrancar backend/PostgreSQL, los dos bloques conservaron todos sus campos y la cadena siguió válida.
+- La cadena del laboratorio principal permaneció idéntica, con sus 301 bloques. El JSON reproducible de comprobaciones está en `docs/evidence/report/14-ejecucion-clon-limpio.json`. No se automatizaron clics del navegador.
+- La revisión del conjunto publicable excluyó valores locales de token, contraseña y clave privada, archivos privados, dependencias, artefactos de build y archivos temporales de Office.
+
 ## Revisión de entrega y prueba de 300 registros — 30 de noviembre de 2026
 
 - Consultadas las cuatro páginas de bloques: 301 registros consecutivos del 0 al 300. Los datos identifican tres lotes distintos con 100 creaciones cada uno.
