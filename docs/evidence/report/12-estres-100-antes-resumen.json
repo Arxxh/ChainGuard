@@ -1,0 +1,16 @@
+{
+  "blocks": 101,
+  "createdByUserStressRun": 100,
+  "runId": "5a455871-392c-49f5-98b1-17939582d923",
+  "valid": true,
+  "hashes": 101,
+  "signatures": 101,
+  "capturedEvents": 2000,
+  "droppedEvents": 140,
+  "httpStatus": 200,
+  "finished": true,
+  "cancelled": false,
+  "hasHttpEndEvent": false,
+  "httpElapsedMs": 57.13,
+  "traceId": "ba03348af1967c1d287a5773cca6d4bd"
+}

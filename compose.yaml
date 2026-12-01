@@ -1,0 +1,139 @@
+name: chainguard
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: ${DB_NAME:-chainguard}
+      POSTGRES_USER: ${DB_USER:-chainguard}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-password
+    secrets:
+      - db-password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    user: "${LOCAL_UID:?Run bash scripts/init-local.sh}:${LOCAL_GID:?Run bash scripts/init-local.sh}"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-chainguard}
+      DB_USER: ${DB_USER:-chainguard}
+      SIGNING_PRIVATE_KEY_PATH: /run/secrets/signing-private.der
+      SIGNING_PUBLIC_KEY_PATH: /run/secrets/signing-public.der
+      WRITE_TOKEN_FILE: /run/secrets/write-token
+      BACKEND_DEBUG_ENABLED: ${BACKEND_DEBUG_ENABLED:-true}
+      LAB_RESET_ENABLED: ${LAB_RESET_ENABLED:-true}
+      OTEL_SERVICE_NAME: chainguard-backend
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=local,service.version=0.1.0
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://prometheus:9090/api/v1/otlp/v1/metrics
+      OTEL_METRIC_EXPORT_INTERVAL: 10000
+      OTEL_BSP_SCHEDULE_DELAY: 1000
+      OTEL_TRACES_SAMPLER: always_on
+      OTEL_LOGS_EXPORTER: none
+      OTEL_SEMCONV_STABILITY_OPT_IN: http,database
+      OTEL_INSTRUMENTATION_JDBC_EXPERIMENTAL_CAPTURE_QUERY_PARAMETERS: "false"
+    secrets:
+      - source: signing-private
+        target: signing-private.der
+      - source: signing-public
+        target: signing-public.der
+      - write-token
+      - source: db-password
+        target: spring.datasource.password
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-18080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      jaeger:
+        condition: service_healthy
+      prometheus:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8080
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      JAEGER_PUBLIC_URL: http://localhost:${JAEGER_PORT:-16686}
+      PROMETHEUS_PUBLIC_URL: http://localhost:${PROMETHEUS_PORT:-19090}
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-13000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+  jaeger:
+    build:
+      context: ./telemetry/jaeger
+    command: [--config, /etc/jaeger/config.yaml]
+    volumes:
+      - ./telemetry/jaeger.yaml:/etc/jaeger/config.yaml:ro
+      - jaeger-data:/var/lib/jaeger
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16686}:16686"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-otlp-receiver
+    volumes:
+      - ./telemetry/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-19090}:9090"
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:9090/-/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+secrets:
+  signing-private:
+    file: ${SECRET_DIR:-./.secrets}/signing-private.der
+  signing-public:
+    file: ${SECRET_DIR:-./.secrets}/signing-public.der
+  write-token:
+    file: ${SECRET_DIR:-./.secrets}/write-token
+  db-password:
+    file: ${SECRET_DIR:-./.secrets}/db-password
+volumes:
+  postgres-data:
+  jaeger-data:
+  prometheus-data:

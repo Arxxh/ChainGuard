@@ -1,0 +1,18 @@
+{
+  "blocks": 301,
+  "nonGenesisBlocks": 300,
+  "persistedVerificationOperationId": "fdf8bd84-841e-4e0a-8159-217c7eda6de4",
+  "verificationTimestampUtc": "2026-12-01T03:21:28.861888Z",
+  "hashesValid": 301,
+  "signaturesValid": 301,
+  "failedCryptoChecks": 0,
+  "persistedCryptoEvents": 1805,
+  "httpStatusFromUserScreenshot": 200,
+  "jaegerSpansFromUserScreenshot": 3617,
+  "jaegerCriticalPathComputationFailed": true,
+  "criticalPathFailureScope": "Jaeger UI analysis; backend cryptographic checks succeeded",
+  "memorySampleMiBFromUserScreenshot": 356.9972915649414,
+  "memorySampleTimestampUtc": "2026-12-01T03:21:01Z",
+  "memoryCausallyAttributedTo300Blocks": false,
+  "performanceBenchmark": false
+}

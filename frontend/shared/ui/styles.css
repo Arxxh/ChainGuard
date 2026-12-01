@@ -1,0 +1,61 @@
+/* Styles shared by the source viewer and feature panels. Controls use shadcn variants. */
+.eyebrow {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+.source-code {
+    margin: 0;
+    overflow: auto;
+    max-height: 405px;
+    padding: 12px 0 24px;
+    tab-size: 4;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--foreground);
+    background: var(--background);
+}
+.code-line {
+    display: block;
+    min-width: max-content;
+    padding-right: 18px;
+}
+.line-number {
+    display: inline-block;
+    width: 52px;
+    text-align: right;
+    padding-right: 16px;
+    user-select: none;
+    color: var(--muted-foreground);
+}
+.active-line {
+    background: var(--accent);
+    box-shadow: inset 2px 0 var(--primary);
+}
+.empty-state {
+    padding: 30px 20px;
+    color: var(--muted-foreground);
+    line-height: 1.7;
+    font-size: 0.875rem;
+}
+.empty-state strong {
+    color: var(--foreground);
+    font-weight: 500;
+}
+.empty-state p {
+    margin-top: 10px;
+}
+.footnote {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+    .source-code {
+        max-height: 420px;
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "jvm_memory_bytes": {
+        "promql": "sum(jvm_memory_used_bytes{service_name=\"chainguard-backend\",process_pid=\"1\"})",
+        "sample": [
+            {
+                "metric": {},
+                "value": [
+                    1796086526.166,
+                    "283308376"
+                ]
+            }
+        ]
+    },
+    "jvm_cpu_ratio": {
+        "promql": "sum(jvm_cpu_recent_utilization_ratio{service_name=\"chainguard-backend\",process_pid=\"1\"})",
+        "sample": [
+            {
+                "metric": {},
+                "value": [
+                    1796086526.178,
+                    "0.0017524095631493302"
+                ]
+            }
+        ]
+    },
+    "http_requests": {
+        "promql": "sum(http_server_request_duration_seconds_count{service_name=\"chainguard-backend\",process_pid=\"1\"})",
+        "sample": [
+            {
+                "metric": {},
+                "value": [
+                    1796086526.179,
+                    "5"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "traceId": "e7d42e496a29603ca7ecc1e01116c836",
+  "spanId": "0f73ae3e9b1b8247",
+  "operationName": "crypto.verify_hash",
+  "durationMicroseconds": 14,
+  "attributes": {
+    "chainguard.block.index": 4,
+    "chainguard.operation.id": "48e22998-7560-45ee-89f2-bdf49a885f2c",
+    "crypto.algorithm": "SHA-256",
+    "crypto.duration_ns": 7334,
+    "crypto.operation": "VERIFY_HASH",
+    "crypto.success": false,
+    "otel.status_code": "ERROR",
+    "error": true
+  }
+}

@@ -1,0 +1,63 @@
+/* React Flow uses the same semantic tokens as the shadcn components. */
+.chain-panel {
+    min-width: 0;
+}
+.chain-canvas {
+    height: 210px;
+    position: relative;
+    background: var(--background);
+}
+.empty-canvas {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    color: var(--muted-foreground);
+    pointer-events: none;
+    font-size: 0.875rem;
+}
+.react-flow__node {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    width: 180px;
+    padding: 14px;
+    text-align: left;
+}
+.react-flow__node.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+.react-flow__node code {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+}
+.react-flow__node small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+.react-flow__node.invalid-node {
+    border-color: var(--destructive);
+}
+.react-flow__edge-text {
+    font-size: 12px;
+    fill: var(--muted-foreground);
+}
+.react-flow__edge-textbg {
+    fill: var(--background);
+}
+@media (max-width: 1100px) {
+    .chain-canvas {
+        height: 580px;
+    }
+}
+@media (max-width: 700px) {
+    .chain-canvas {
+        height: 240px;
+    }
+}

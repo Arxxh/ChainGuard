@@ -1,0 +1,39 @@
+{
+  "test": "Persistencia tras detener y arrancar backend y PostgreSQL conservando volumen",
+  "checkedAtUtc": "2026-12-01T01:32:42.116167+00:00",
+  "beforeCount": 7,
+  "afterCount": 7,
+  "allBlockFieldsUnchanged": true,
+  "beforeResponseSha256": "4122e6aeec9885005e8aff215ee74307e1eae55148c9aed76dcf796763d66b95",
+  "afterResponseSha256": "4122e6aeec9885005e8aff215ee74307e1eae55148c9aed76dcf796763d66b95",
+  "blockHashes": [
+    {
+      "index": 0,
+      "hash": "a946fe4586b8947fb3986d6bc90f72e44d18c8b55b8bb7538c343a66d34da710"
+    },
+    {
+      "index": 1,
+      "hash": "bcb781c55327ee5bbdff0001f04607ba2ce879777d821010429329c6cf01fa13"
+    },
+    {
+      "index": 2,
+      "hash": "7d82859225964e9b347e244f06dc84073eda2f19baebf6beb2988115e7565115"
+    },
+    {
+      "index": 3,
+      "hash": "4c375189af28803f27c22d4df47c71b34ab04c48a43748d3ec2493a0b9e828fb"
+    },
+    {
+      "index": 4,
+      "hash": "08bdc8eb3a2e22f29f166e4e2dca63956bc1fc550f5c00de03b1d8b1317e7bbe"
+    },
+    {
+      "index": 5,
+      "hash": "85cd9a28b85b73ddf07972f7e039121be6754dd34bd5481f83a06b53c3b4d2d1"
+    },
+    {
+      "index": 6,
+      "hash": "e506efec07152b5391751b0d012968b2cc9cbb1385c71fe8d585972e8c45ae62"
+    }
+  ]
+}

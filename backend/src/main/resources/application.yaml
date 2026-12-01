@@ -1,0 +1,60 @@
+spring:
+  config:
+    import: optional:configtree:/run/secrets/
+  application:
+    name: chainguard
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/chainguard}
+    username: ${DB_USER:chainguard}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 12
+      connection-timeout: 10000
+  flyway:
+    enabled: true
+  jackson:
+    mapper:
+      allow-coercion-of-scalars: false
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-http-form-post-size: 16KB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+springdoc:
+  paths-to-match: /api/**
+  override-with-generic-response: false
+  swagger-ui:
+    disable-swagger-default-url: true
+    persist-authorization: false
+    operations-sorter: method
+    tags-sorter: alpha
+chainguard:
+  lab:
+    reset-enabled: ${LAB_RESET_ENABLED:false}
+  debug:
+    enabled: ${BACKEND_DEBUG_ENABLED:false}
+  keys:
+    private-key-path: ${SIGNING_PRIVATE_KEY_PATH:/run/secrets/signing-private.der}
+    public-key-path: ${SIGNING_PUBLIC_KEY_PATH:/run/secrets/signing-public.der}
+  security:
+    write-token-file: ${WRITE_TOKEN_FILE:/run/secrets/write-token}

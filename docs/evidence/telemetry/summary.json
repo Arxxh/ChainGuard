@@ -1,0 +1,41 @@
+{
+    "verified_at_utc": "2026-12-01T00:55:26.185351+00:00",
+    "service": "chainguard-backend",
+    "stored_blocks": 6,
+    "new_blocks_created": 0,
+    "persisted_history_unchanged": true,
+    "valid_chain_trace_id": "be4570d9af81a44ab3380787bf69d7c5",
+    "tampering_trace_id": "0ac2f9fb149dbc5253628229eb756304",
+    "valid_chain_operation_id": "c499254c-ab3b-422c-a217-95a935882d39",
+    "tampering_operation_id": "ea0a72e5-060d-4805-ad94-5535e7d94f5a",
+    "tampering_detected_at": 5,
+    "valid_chain_crypto": {
+        "SHA-256": {
+            "spans": 22,
+            "failed_verifications": 0,
+            "mean_observed_ms": 0.03459090909090909,
+            "p95_observed_ms": 0.118
+        },
+        "Ed25519": {
+            "spans": 6,
+            "failed_verifications": 0,
+            "mean_observed_ms": 0.20500000000000002,
+            "p95_observed_ms": 0.247
+        }
+    },
+    "tampering_crypto": {
+        "SHA-256": {
+            "spans": 44,
+            "failed_verifications": 1,
+            "mean_observed_ms": 0.04870454545454546,
+            "p95_observed_ms": 0.127
+        },
+        "Ed25519": {
+            "spans": 12,
+            "failed_verifications": 0,
+            "mean_observed_ms": 0.17441666666666666,
+            "p95_observed_ms": 0.208
+        }
+    },
+    "measurement_note": "Instrumented local observations, not a benchmark; no manual pauses used."
+}

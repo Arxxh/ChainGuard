@@ -1,0 +1,25 @@
+{
+  "verifiedAtLocalDate": "2026-11-30",
+  "frontendHttp": 200,
+  "stressButtonServed": true,
+  "resetButtonServed": true,
+  "resetEndpointServed": true,
+  "resetRequiresWriteToken": true,
+  "blockCount": 7,
+  "allFieldsUnchanged": true,
+  "mainDatabaseResetExecuted": false,
+  "frontendWorkflowTests": 7,
+  "frontendTestsUseControlledApi": true,
+  "javaUnitTests": 18,
+  "javaIntegrationTests": 19,
+  "resetIntegrationScenarios": [
+    "authorized reset and subsequent index one",
+    "transaction rollback",
+    "concurrent append and reset"
+  ],
+  "postgresTestsUseDisposableDatabase": true,
+  "articlePagesWithCover": 6,
+  "browserInteractionVerified": false,
+  "browserVerificationLimitation": "Browser access host unavailable",
+  "allFiveServicesHealthy": true
+}

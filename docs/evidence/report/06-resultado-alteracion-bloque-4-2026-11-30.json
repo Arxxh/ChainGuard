@@ -1,0 +1,51 @@
+{
+  "evidenceType": "selected_fields_from_user_supplied_response",
+  "endpoint": "POST /api/simulations/tamper",
+  "httpStatus": 200,
+  "traceId": "e7d42e496a29603ca7ecc1e01116c836",
+  "operationId": "48e22998-7560-45ee-89f2-bdf49a885f2c",
+  "originalBlock": {
+    "index": 4,
+    "data": "transferencia de 200$\n",
+    "hash": "08bdc8eb3a2e22f29f166e4e2dca63956bc1fc550f5c00de03b1d8b1317e7bbe"
+  },
+  "alteredBlock": {
+    "index": 4,
+    "data": "Transferencia alterada: $9000",
+    "hash": "08bdc8eb3a2e22f29f166e4e2dca63956bc1fc550f5c00de03b1d8b1317e7bbe"
+  },
+  "originalVerification": {
+    "operationId": "9853f96d-f5ae-45ff-94e4-bca2833768e8",
+    "valid": true,
+    "firstInvalidIndex": null
+  },
+  "simulatedVerification": {
+    "valid": false,
+    "firstInvalidIndex": 4,
+    "selectedBlocks": [
+      {
+        "index": 4,
+        "status": "INVALID",
+        "rootProblemIndex": 4,
+        "calculatedHash": "ccdb78d431d3d14e3f5a5230280f12b4035327012ace7fa5d482469169e08be1",
+        "contentAuthenticated": false,
+        "hashVerificationSuccess": false,
+        "signatureVerificationSuccess": true
+      },
+      {
+        "index": 5,
+        "status": "DEPENDENT",
+        "locallyValid": true,
+        "dependsOnInvalidBlock": true,
+        "rootProblemIndex": 4
+      },
+      {
+        "index": 6,
+        "status": "DEPENDENT",
+        "locallyValid": true,
+        "dependsOnInvalidBlock": true,
+        "rootProblemIndex": 4
+      }
+    ]
+  }
+}
